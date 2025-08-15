@@ -35,7 +35,7 @@ const issueDebouncer = new Debouncer(2 * 60 * 1000);
 
 app.get("/health", (_req, res) => res.status(200).json({ ok: true }));
 
-app.post("/plane/webhook", async (req: any, res) => {
+app.post("/webhook", async (req: any, res) => {
   const signature = req.get("X-Plane-Signature") || undefined;
   const isValid = verifySignatureIfPresent(PLANE_WEBHOOK_SECRET, req.rawBody || "", signature);
   if (!isValid) return res.status(403).json({ error: "Invalid signature" });

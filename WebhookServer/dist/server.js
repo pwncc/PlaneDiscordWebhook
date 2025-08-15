@@ -23,7 +23,7 @@ if (!DISCORD_WEBHOOK_URL) {
 // 2 minute debouncer per issue to avoid spam during autosave
 const issueDebouncer = new Debouncer(2 * 60 * 1000);
 app.get("/health", (_req, res) => res.status(200).json({ ok: true }));
-app.post("/plane/webhook", async (req, res) => {
+app.post("/webhook", async (req, res) => {
     const signature = req.get("X-Plane-Signature") || undefined;
     const isValid = verifySignatureIfPresent(PLANE_WEBHOOK_SECRET, req.rawBody || "", signature);
     if (!isValid)
